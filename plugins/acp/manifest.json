@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "id": "acp",
+  "name": "ACP",
+  "version": "1.0.0",
+  "description": "Connect agents over the Agent Client Protocol",
+  "tags": ["agent", "acp"],
+  "capabilities": ["agent_runtime"],
+  "capability_configs": {
+    "agent_runtime": {
+      "contract": "acp/1",
+      "command": "opencode",
+      "args": ["acp"]
+    }
+  }
+}

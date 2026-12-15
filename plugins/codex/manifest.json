@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "id": "codex",
+  "name": "Codex",
+  "version": "1.0.1",
+  "description": "OpenAI Codex through the Omni Code Adapter Contract",
+  "tags": ["agent", "adapter"],
+  "capabilities": ["agent_runtime"],
+  "capability_configs": {
+    "agent_runtime": {
+      "contract": "omni-agent-adapter/1",
+      "args": [],
+      "artifacts": {
+        "linux-x86_64": {
+          "url": "https://github.com/omni-stream-ai/omni-code-bridge/releases/download/v0.8.0-beta.4/omni-codex-adapter-linux-x86_64",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "linux-aarch64": {
+          "url": "https://github.com/omni-stream-ai/omni-code-bridge/releases/download/v0.8.0-beta.4/omni-codex-adapter-linux-aarch64",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "macos-aarch64": {
+          "url": "https://github.com/omni-stream-ai/omni-code-bridge/releases/download/v0.8.0-beta.4/omni-codex-adapter-macos-aarch64",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "macos-x86_64": {
+          "url": "https://github.com/omni-stream-ai/omni-code-bridge/releases/download/v0.8.0-beta.4/omni-codex-adapter-macos-x86_64",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "windows-x86_64": {
+          "url": "https://github.com/omni-stream-ai/omni-code-bridge/releases/download/v0.8.0-beta.4/omni-codex-adapter-windows-x86_64.exe",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      }
+    }
+  }
+}

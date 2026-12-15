@@ -14,7 +14,9 @@
         }
       },
       "manifest_path": "plugins/doubao-batch-asr/manifest.json",
-      "capabilities": ["speech.batch_asr"]
+      "capabilities": [
+        "speech.batch_asr"
+      ]
     },
     {
       "id": "doubao-tts",
@@ -29,7 +31,9 @@
         }
       },
       "manifest_path": "plugins/doubao-tts/manifest.json",
-      "capabilities": ["speech.tts"]
+      "capabilities": [
+        "speech.tts"
+      ]
     },
     {
       "id": "doubao-realtime-asr",
@@ -44,7 +48,69 @@
         }
       },
       "manifest_path": "plugins/doubao-realtime-asr/manifest.json",
-      "capabilities": ["speech.realtime_asr"]
+      "capabilities": [
+        "speech.realtime_asr"
+      ]
+    },
+    {
+      "id": "codex",
+      "name": "Codex",
+      "author": "omni-stream-ai",
+      "version": "1.0.1",
+      "description": "OpenAI Codex through the Omni Code Adapter Contract",
+      "tags": ["agent", "adapter"],
+      "localized": {
+        "zh": {
+          "description": "通过 Adapter Contract 接入 OpenAI Codex"
+        }
+      },
+      "capabilities": ["agent_runtime"],
+      "manifest_path": "plugins/codex/manifest.json"
+    },
+    {
+      "id": "claude_code",
+      "name": "Claude Code",
+      "author": "omni-stream-ai",
+      "version": "1.0.0",
+      "description": "Anthropic Claude Code through the Omni Code Adapter Contract",
+      "tags": ["agent", "adapter"],
+      "localized": {
+        "zh": {
+          "description": "通过 Adapter Contract 接入 Anthropic Claude Code"
+        }
+      },
+      "capabilities": ["agent_runtime"],
+      "manifest_path": "plugins/claude_code/manifest.json"
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "author": "omni-stream-ai",
+      "version": "1.0.0",
+      "description": "OpenCode through the Omni Code Adapter Contract",
+      "tags": ["agent", "adapter"],
+      "localized": {
+        "zh": {
+          "description": "通过 Adapter Contract 接入 OpenCode"
+        }
+      },
+      "capabilities": ["agent_runtime"],
+      "manifest_path": "plugins/opencode/manifest.json"
+    },
+    {
+      "id": "acp",
+      "name": "ACP",
+      "author": "omni-stream-ai",
+      "version": "1.0.0",
+      "description": "Connect agents over the Agent Client Protocol",
+      "tags": ["agent", "acp"],
+      "localized": {
+        "zh": {
+          "description": "通过 Agent Client Protocol 连接兼容的 Agent"
+        }
+      },
+      "capabilities": ["agent_runtime"],
+      "manifest_path": "plugins/acp/manifest.json"
     }
   ]
 }

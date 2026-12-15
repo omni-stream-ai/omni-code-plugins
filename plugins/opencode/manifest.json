@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "opencode",
+  "name": "OpenCode",
+  "version": "1.0.0",
+  "description": "OpenCode through the Omni Code Adapter Contract",
+  "tags": ["agent", "adapter"],
+  "capabilities": ["agent_runtime"],
+  "capability_configs": {
+    "agent_runtime": {
+      "contract": "omni-agent-adapter/1",
+      "command": "omni-opencode-adapter"
+    }
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "id": "doubao-tts",
   "name": "Doubao TTS",
   "version": "0.3.0",

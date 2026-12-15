@@ -1,4 +1,5 @@
 {
+  "schema_version": 1,
   "id": "doubao-realtime-asr",
   "name": "Doubao Realtime ASR",
   "version": "0.3.0",
