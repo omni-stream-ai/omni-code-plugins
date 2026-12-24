@@ -22,14 +22,22 @@ For Agent runtimes — official and community integrations, including Codex, Cla
 | Claude Code | `agent_runtime` | Anthropic Claude Code through the Omni Code Adapter Contract |
 | OpenCode | `agent_runtime` | OpenCode through the Omni Code Adapter Contract |
 | ACP | `agent_runtime` | Connect ACP-compatible agents through the native ACP client |
+| Qwen Speech（千问语音） | `speech.realtime_asr`, `speech.batch_asr`, `speech.tts` | Live recognition, transcription and reply playback using Alibaba Cloud Model Studio |
+| Doubao Speech（豆包语音） | `speech.realtime_asr`, `speech.batch_asr`, `speech.tts` | Live recognition, transcription and reply playback using Volcengine |
+| OpenPencil | Design skills and `.op` previews | Preview project design files with the Bridge-bundled plugin |
 
-These entries require Bridge 0.8.0-beta.4 or newer with the Agent runtime plugin
-API. Codex, Claude Code, and OpenCode use the adapter executables bundled with
-compatible Bridge releases. The ACP entry uses a compatible CLI configured on
-the Bridge host.
+The Agent runtime entries require Bridge 0.8.0-beta.4 or newer with the Agent
+runtime plugin API. Codex, Claude Code, and OpenCode use the adapter executables
+bundled with compatible Bridge releases. The ACP entry uses a compatible CLI
+configured on the Bridge host.
 
-For Volcengine speech, use **Doubao Speech** in client builds that include it.
-It combines live recognition, short recording transcription, and reply playback.
+The speech entries use the same IDs and settings as the client’s Qwen Speech and
+unified Doubao Speech plugins. Use a client build with support for the provider
+and enter your credentials in the client.
+
+The [OpenPencil package](plugins/openpencil/README.md) includes the preview
+assets and design skills. Install it from **Plugins → Design → OpenPencil**
+with a Bridge that includes the package.
 
 ## Repository Structure
 

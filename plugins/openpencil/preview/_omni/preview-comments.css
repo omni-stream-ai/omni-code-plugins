@@ -1,0 +1,494 @@
+/* Shared preview comments layer.
+   Injected by the bridge into every plugin preview that declares comments.
+   Colours come from the plugin's own variables when present. */
+
+#omni-comments {
+  --oc-panel: var(--floating, rgb(255 255 255 / 88%));
+  --oc-border: var(--border, #e7e9df);
+  --oc-text: var(--text, #23261f);
+  --oc-muted: var(--muted, #6f7667);
+  --oc-hover: var(--hover, rgb(74 102 45 / 7%));
+  --oc-selection: var(--selection, rgb(74 102 45 / 13%));
+  --oc-accent: var(--accent, #4a662d);
+  --oc-bg: var(--bg, #fefefc);
+  color: var(--oc-text);
+  font: 13px/1.45 system-ui, -apple-system, 'Noto Sans CJK SC', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 5;
+}
+
+#omni-comments.oc-fixed {
+  position: fixed;
+}
+
+#omni-comments button {
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+#omni-comments button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+#omni-comments button:focus-visible {
+  outline: 2px solid var(--oc-accent);
+  outline-offset: -2px;
+}
+
+[data-omni-comments-anchor][data-omni-commenting='true'] canvas {
+  cursor: crosshair;
+}
+
+#omni-comments .oc-entry {
+  align-items: center;
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  background: var(--oc-panel);
+  border-radius: 10px;
+  color: var(--oc-muted);
+  display: flex;
+  height: 38px;
+  justify-content: center;
+  pointer-events: auto;
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 38px;
+}
+
+#omni-comments .oc-entry:hover {
+  color: var(--oc-text);
+}
+
+#omni-comments .oc-entry[aria-pressed='true'] {
+  background: var(--oc-selection);
+  color: var(--oc-accent);
+}
+
+#omni-comments .oc-entry svg {
+  height: 18px;
+  width: 18px;
+}
+
+#omni-comments .oc-entry-count {
+  align-items: center;
+  background: var(--oc-accent);
+  border-radius: 999px;
+  color: var(--oc-bg);
+  display: flex;
+  font-size: 9px;
+  font-weight: 700;
+  height: 15px;
+  justify-content: center;
+  min-width: 15px;
+  padding: 0 4px;
+  position: absolute;
+  right: -3px;
+  top: -3px;
+}
+
+#omni-comments .oc-bar {
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  background: var(--oc-panel);
+  border-radius: 999px;
+  bottom: 64px;
+  display: flex;
+  gap: 2px;
+  height: 36px;
+  left: 50%;
+  padding: 4px;
+  pointer-events: auto;
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+#omni-comments .oc-bar button {
+  align-items: center;
+  border-radius: 999px;
+  display: inline-flex;
+  font-size: 12px;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+#omni-comments .oc-bar button:hover {
+  background: var(--oc-hover);
+}
+
+#omni-comments .oc-bar-list {
+  color: var(--oc-muted);
+}
+
+#omni-comments .oc-bar-list svg {
+  height: 15px;
+  width: 15px;
+}
+
+#omni-comments .oc-bar-count {
+  color: var(--oc-text);
+  font-variant-numeric: tabular-nums;
+}
+
+#omni-comments .oc-bar-done {
+  color: var(--oc-accent);
+  font-weight: 600;
+}
+
+#omni-comments .oc-pins {
+  inset: 0;
+  position: absolute;
+}
+
+#omni-comments .oc-pin {
+  align-items: center;
+  background: var(--oc-accent);
+  border: 2px solid var(--oc-bg);
+  border-radius: 50%;
+  color: var(--oc-bg);
+  display: flex;
+  height: 26px;
+  justify-content: center;
+  pointer-events: auto;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26px;
+}
+
+#omni-comments .oc-pin:hover {
+  filter: brightness(1.06);
+}
+
+#omni-comments .oc-pin svg {
+  height: 15px;
+  width: 15px;
+}
+
+#omni-comments .oc-pin-count {
+  align-items: center;
+  background: var(--oc-panel);
+  border: 1px solid var(--oc-border);
+  border-radius: 999px;
+  color: var(--oc-text);
+  display: flex;
+  font-size: 9px;
+  font-weight: 700;
+  height: 14px;
+  justify-content: center;
+  min-width: 14px;
+  padding: 0 3px;
+  position: absolute;
+  right: -7px;
+  top: -7px;
+}
+
+#omni-comments .oc-float {
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
+  background: var(--oc-panel);
+  border: 1px solid var(--oc-border);
+  border-radius: 12px;
+  pointer-events: auto;
+  position: absolute;
+}
+
+#omni-comments .oc-head {
+  align-items: center;
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+#omni-comments .oc-kicker {
+  color: var(--oc-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+#omni-comments .oc-hint {
+  color: var(--oc-muted);
+  font-size: 10px;
+}
+
+#omni-comments .oc-icon-button {
+  align-items: center;
+  border-radius: 6px;
+  color: var(--oc-muted);
+  display: inline-flex;
+  height: 24px;
+  justify-content: center;
+  padding: 0;
+  width: 24px;
+}
+
+#omni-comments .oc-icon-button svg {
+  height: 14px;
+  width: 14px;
+}
+
+#omni-comments .oc-icon-button:hover {
+  background: var(--oc-hover);
+  color: var(--oc-text);
+}
+
+#omni-comments .oc-composer {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px 8px;
+  width: min(300px, calc(100% - 24px));
+}
+
+#omni-comments .oc-input {
+  background: transparent;
+  border: 0;
+  color: var(--oc-text);
+  font: inherit;
+  line-height: 1.45;
+  max-height: 132px;
+  min-height: 46px;
+  outline: none;
+  resize: none;
+}
+
+#omni-comments .oc-input::placeholder {
+  color: var(--oc-muted);
+}
+
+#omni-comments .oc-actions {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+#omni-comments .oc-text-button {
+  border-radius: 6px;
+  color: var(--oc-muted);
+  font-size: 11.5px;
+  padding: 4px 6px;
+}
+
+#omni-comments .oc-text-button:hover {
+  background: var(--oc-hover);
+  color: var(--oc-text);
+}
+
+#omni-comments .oc-primary {
+  align-items: center;
+  background: var(--oc-accent);
+  border-radius: 8px;
+  color: var(--oc-bg);
+  display: inline-flex;
+  flex: none;
+  height: 26px;
+  justify-content: center;
+  padding: 0;
+  width: 26px;
+}
+
+#omni-comments .oc-primary svg {
+  height: 15px;
+  width: 15px;
+}
+
+#omni-comments .oc-card {
+  display: grid;
+  gap: 8px;
+  max-height: min(460px, calc(100% - 24px));
+  overflow-y: auto;
+  padding: 10px 12px 12px;
+  scrollbar-color: var(--oc-border) transparent;
+  scrollbar-width: thin;
+  width: min(300px, calc(100% - 24px));
+}
+
+#omni-comments .oc-meta {
+  color: var(--oc-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 10px;
+  gap: 4px;
+}
+
+#omni-comments .oc-tag {
+  background: var(--oc-hover);
+  border-radius: 999px;
+  color: var(--oc-muted);
+  font-size: 9.5px;
+  padding: 1px 6px;
+}
+
+#omni-comments .oc-messages {
+  display: grid;
+  gap: 6px;
+}
+
+#omni-comments .oc-message {
+  background: var(--oc-hover);
+  border-radius: 8px;
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+}
+
+#omni-comments .oc-message-head {
+  align-items: baseline;
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+}
+
+#omni-comments .oc-author {
+  color: var(--oc-text);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+#omni-comments .oc-time {
+  color: var(--oc-muted);
+  font-size: 9.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+#omni-comments .oc-body {
+  color: var(--oc-text);
+  font-size: 12.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#omni-comments .oc-reply {
+  align-items: center;
+  display: flex;
+  gap: 6px;
+}
+
+#omni-comments .oc-reply-input {
+  background: transparent;
+  border: 1px solid var(--oc-border);
+  border-radius: 8px;
+  color: var(--oc-text);
+  flex: 1 1 auto;
+  font: inherit;
+  min-height: 30px;
+  min-width: 0;
+  padding: 5px 8px;
+}
+
+#omni-comments .oc-reply-input::placeholder {
+  color: var(--oc-muted);
+}
+
+#omni-comments .oc-reply-input:focus {
+  border-color: var(--oc-accent);
+  outline: none;
+}
+
+#omni-comments .oc-panel {
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px 8px;
+  right: 12px;
+  top: 12px;
+  width: min(300px, calc(100% - 24px));
+  z-index: 2;
+}
+
+#omni-comments .oc-panel .oc-head {
+  padding: 0 4px 2px;
+}
+
+#omni-comments .oc-filters {
+  display: flex;
+  flex: none;
+  gap: 2px;
+  padding: 4px;
+}
+
+#omni-comments .oc-filters button {
+  border-radius: 999px;
+  color: var(--oc-muted);
+  font-size: 11px;
+  padding: 4px 9px;
+}
+
+#omni-comments .oc-filters button:hover {
+  background: var(--oc-hover);
+}
+
+#omni-comments .oc-filters button[aria-selected='true'] {
+  background: var(--oc-selection);
+  color: var(--oc-accent);
+  font-weight: 600;
+}
+
+#omni-comments .oc-list {
+  align-content: start;
+  display: grid;
+  flex: 1 1 auto;
+  gap: 1px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 2px;
+  scrollbar-color: var(--oc-border) transparent;
+  scrollbar-width: thin;
+}
+
+#omni-comments .oc-list-item {
+  border-radius: 8px;
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  text-align: start;
+  width: 100%;
+}
+
+#omni-comments .oc-list-item:hover,
+#omni-comments .oc-list-item:focus-visible {
+  background: var(--oc-hover);
+}
+
+#omni-comments .oc-list-item[data-archived='true'] .oc-body {
+  color: var(--oc-muted);
+}
+
+#omni-comments .oc-list-item .oc-body {
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  font-size: 12.5px;
+  overflow: hidden;
+}
+
+#omni-comments .oc-empty {
+  color: var(--oc-muted);
+  font-size: 12px;
+  padding: 18px 8px;
+  text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) #omni-comments {
+    --oc-panel: rgb(35 38 31 / 88%);
+    --oc-border: #33372c;
+    --oc-text: #eceee6;
+    --oc-muted: #a5ac9b;
+    --oc-hover: rgb(255 255 255 / 6%);
+    --oc-selection: rgb(169 206 124 / 16%);
+    --oc-accent: #a9ce7c;
+    --oc-bg: #191c15;
+  }
+}

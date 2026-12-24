@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' data: blob:; worker-src 'self'">
+  <title>OpenPencil</title>
+  <link rel="stylesheet" href="./preview.css?v=13">
+  <script type="module" src="./preview.js?v=13"></script>
+</head>
+<body>
+  <aside id="page-sidebar" aria-labelledby="sidebar-title" hidden>
+    <header class="sidebar-header">
+      <h2 id="sidebar-title">Pages</h2>
+      <button id="hide-pages" class="icon-button" type="button" aria-label="Hide pages">
+        <span class="sidebar-icon" aria-hidden="true"></span>
+      </button>
+    </header>
+    <nav aria-labelledby="sidebar-title">
+      <ul id="pages"></ul>
+    </nav>
+  </aside>
+  <main id="viewport" data-omni-comments-anchor>
+    <canvas id="preview" aria-label="OpenPencil preview"></canvas>
+    <canvas id="worker-preview" aria-label="OpenPencil preview" hidden></canvas>
+    <div id="directory-links" hidden></div>
+    <div id="board-highlight" hidden></div>
+    <div id="marquee" hidden></div>
+    <div id="context-menu" role="menu" hidden></div>
+    <div id="toast" hidden></div>
+    <div id="selection-bar" class="floating-control" role="toolbar" hidden>
+      <span id="selection-text" aria-live="polite"></span>
+      <button id="selection-copy" type="button"></button>
+      <button id="selection-clear" type="button" aria-label="Clear selection">×</button>
+    </div>
+    <div id="status" role="status" data-loading>
+      <span id="status-text">Loading design…</span>
+    </div>
+    <button id="show-pages" class="icon-button floating-control" type="button"
+        aria-label="Show pages" aria-controls="page-sidebar" aria-expanded="false" hidden>
+      <span class="sidebar-icon" aria-hidden="true"></span>
+    </button>
+    <div id="sidebar-scrim" aria-hidden="true" hidden></div>
+    <div id="controls" class="floating-control" role="group" aria-label="Canvas controls" hidden>
+      <button id="zoom-out" class="icon-button" type="button" aria-label="Zoom out">−</button>
+      <span id="zoom-level">—</span>
+      <button id="zoom-in" class="icon-button" type="button" aria-label="Zoom in">+</button>
+      <button id="actual" type="button">1:1</button>
+      <button id="fit" type="button">Fit</button>
+    </div>
+  </main>
+</body>
+</html>

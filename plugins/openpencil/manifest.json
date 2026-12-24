@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "openpencil",
+  "name": "OpenPencil",
+  "version": "1.0.0",
+  "description": "Preview .op design files in Omni Code and use the bundled OpenPencil design skills. Install the plugin from the Design section after connecting to a Bridge that includes OpenPencil.",
+  "tags": ["design", "openpencil"],
+  "localized": {
+    "zh": {
+      "description": "在 Omni Code 中预览 .op 设计稿并使用随附的设计技能。连接包含 OpenPencil 的 Bridge 后，可在插件中心的「设计」里安装。"
+    }
+  },
+  "capabilities": [],
+  "contributions": {
+    "skills": ["skills/openpencil-design", "skills/design-draft"],
+    "preview_extensions": ["op"],
+    "overview": {
+      "title": "OpenPencil",
+      "order": 150,
+      "file_extensions": ["op"]
+    }
+  }
+}

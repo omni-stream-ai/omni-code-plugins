@@ -1,0 +1,177 @@
+{
+  "schema_version": 1,
+  "id": "qwen-speech",
+  "name": "Qwen Speech",
+  "version": "1.2.0",
+  "description": "Use Alibaba Cloud Model Studio for live captions, recorded speech transcription, and reply playback.\n\nWorkspace API needs a workspace ID. Token Plan uses the shared token-plan.cn-beijing endpoint and a sk-sp- API key. Harness MCP benefits only cover text-to-speech and are a separate setup using a sk- key.\n\n[Find your workspace ID](https://help.aliyun.com/zh/model-studio/obtain-the-app-id-and-workspace-id#732535cfc959h).",
+  "registration_url": "https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key",
+  "capabilities": [
+    "speech.realtime_asr",
+    "speech.batch_asr",
+    "speech.tts"
+  ],
+  "transport": "metadata_only",
+  "capability_configs": {
+    "speech.realtime_asr": {
+      "transport": "realtime_websocket",
+      "base_url": "",
+      "model": "qwen-audio-3.1-asr-flash-streaming",
+      "websocket_url": "wss://${workspace_id}.cn-beijing.maas.aliyuncs.com/api-ws/v1/inference",
+      "auth_header": "Authorization",
+      "auth_scheme": "Bearer",
+      "event_map": {
+        "protocol": "dashscope_asr"
+      }
+    },
+    "speech.batch_asr": {
+      "transport": "openai_compatible",
+      "base_url": "https://${workspace_id}.cn-beijing.maas.aliyuncs.com/api/v1",
+      "model": "qwen-audio-3.1-asr-flash",
+      "path": "/services/aigc/multimodal-generation/generation",
+      "auth_header": "Authorization",
+      "auth_scheme": "Bearer",
+      "response_text_path": "output.text",
+      "request_content_type": "application/json",
+      "request_body": {
+        "model": "${model}",
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": [
+                {
+                  "type": "input_audio",
+                  "input_audio": {
+                    "data": "${audio_data_uri}"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "parameters": {
+          "format": "${audio_format}"
+        }
+      }
+    },
+    "speech.tts": {
+      "transport": "openai_compatible",
+      "base_url": "https://${workspace_id}.cn-beijing.maas.aliyuncs.com/api/v1",
+      "model": "qwen-audio-3.1-tts-flash",
+      "voice": "longanhuan_v3.1",
+      "path": "/services/audio/tts/SpeechSynthesizer",
+      "auth_header": "Authorization",
+      "auth_scheme": "Bearer",
+      "response_audio_url_path": "output.audio.url",
+      "request_content_type": "application/json",
+      "request_body": {
+        "model": "${model}",
+        "input": {
+          "text": "${text}",
+          "voice": "${speaker}",
+          "format": "wav",
+          "sample_rate": 24000
+        }
+      }
+    }
+  },
+  "setting_fields": [
+    {
+      "key": "billing_mode",
+      "label": "Billing mode",
+      "help": "Token Plan uses prepaid model credits. Harness MCP speech benefits are separate, only cover text-to-speech, and use a sk- key.",
+      "options": [
+        {
+          "value": "workspace",
+          "label": "Workspace API",
+          "help": "Use a workspace ID and a sk- API key.",
+          "localized": {
+            "zh": {
+              "label": "业务空间 API",
+              "help": "使用业务空间 ID 和 sk- API Key。"
+            }
+          }
+        },
+        {
+          "value": "token_plan",
+          "label": "Token Plan",
+          "help": "Use the shared Token Plan endpoint and a sk-sp- API key.",
+          "localized": {
+            "zh": {
+              "label": "Token 套餐",
+              "help": "使用固定 token-plan 域名和 sk-sp- API Key。"
+            }
+          }
+        },
+        {
+          "value": "harness_mcp",
+          "label": "Harness MCP benefit",
+          "help": "Use a sk- key. Consumes the monthly gifted TTS quota, not Credits. Recorded-speech transcription is not covered.",
+          "localized": {
+            "zh": {
+              "label": "Harness MCP（赠送额度）",
+              "help": "使用 sk- Key，消耗每月赠送的语音合成额度，不占 Credits；不含录音转写。"
+            }
+          }
+        }
+      ],
+      "localized": {
+        "zh": {
+          "label": "接入方式",
+          "help": "Token 套餐走模型额度；Harness 赠送的 MCP 语音权益是另一套，仅支持语音合成，使用 sk- Key。"
+        }
+      }
+    },
+    {
+      "key": "workspace_id",
+      "label": "Workspace ID",
+      "help": "Copy the workspace ID from the Beijing console. Use an API key with access to that workspace.",
+      "required": true,
+      "localized": {
+        "zh": {
+          "label": "业务空间 ID",
+          "help": "在百炼华北 2（北京）控制台右上角复制业务空间 ID。"
+        }
+      }
+    },
+    {
+      "key": "voice",
+      "label": "TTS voice",
+      "help": "Optional voice ID. Workspace mode uses Qwen Audio 3.1 TTS Flash; Token Plan defaults to longanhuan_v3.6.",
+      "placeholder": "longanhuan_v3.1",
+      "capabilities": [
+        "speech.tts"
+      ],
+      "localized": {
+        "zh": {
+          "label": "播报音色",
+          "help": "可填音色 ID。业务空间模式使用千问 Audio 3.1 TTS Flash，Token 套餐默认 longanhuan_v3.6。"
+        }
+      }
+    },
+    {
+      "key": "tool_name",
+      "label": "MCP tool name",
+      "help": "Optional. Leave blank to discover the tool automatically.",
+      "capabilities": [
+        "speech.batch_asr",
+        "speech.tts"
+      ],
+      "localized": {
+        "zh": {
+          "label": "MCP 工具名",
+          "help": "可选。留空时自动发现语音识别/合成工具。"
+        }
+      }
+    }
+  ],
+  "base_url": "",
+  "api_key_label": "DashScope API Key",
+  "localized": {
+    "zh": {
+      "name": "千问语音",
+      "description": "使用阿里云百炼进行实时识别、短录音转写和回复播报。\n\nToken 套餐可选固定 token-plan 域名 + sk-sp- Key 直连；Harness 赠送的 MCP 语音权益仅支持语音合成，需另用 sk- Key 接入。\n\n[查看如何获取业务空间 ID](https://help.aliyun.com/zh/model-studio/obtain-the-app-id-and-workspace-id#732535cfc959h)。请使用有权访问该业务空间的 API Key。",
+      "api_key_label": "百炼 API Key"
+    }
+  }
+}

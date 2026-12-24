@@ -60,6 +60,64 @@
       },
       "capabilities": ["agent_runtime"],
       "manifest_path": "plugins/acp/manifest.json"
+    },
+    {
+      "id": "qwen-speech",
+      "name": "Qwen Speech",
+      "author": "omni-stream-ai",
+      "version": "1.2.0",
+      "description": "Live recognition, transcription, and reply playback using Alibaba Cloud Model Studio.",
+      "tags": ["speech", "asr", "tts"],
+      "registration_url": "https://bailian.console.aliyun.com/cn-beijing/model/settings/api-key",
+      "localized": {
+        "zh": {
+          "name": "千问语音",
+          "description": "通过阿里云百炼提供实时识别、录音转写和回复播报。"
+        }
+      },
+      "capabilities": ["speech.realtime_asr", "speech.batch_asr", "speech.tts"],
+      "manifest_path": "plugins/qwen-speech/manifest.json"
+    },
+    {
+      "id": "doubao-speech",
+      "name": "Doubao Speech",
+      "author": "omni-stream-ai",
+      "version": "1.0.0",
+      "description": "Live recognition, short recording transcription, and reply playback using Volcengine.",
+      "tags": ["speech", "asr", "tts"],
+      "registration_url": "https://console.volcengine.com/speech/new/setting/apikeys",
+      "localized": {
+        "zh": {
+          "name": "豆包语音",
+          "description": "通过火山引擎提供实时识别、短录音转写和回复播报。"
+        }
+      },
+      "capabilities": ["speech.realtime_asr", "speech.batch_asr", "speech.tts"],
+      "manifest_path": "plugins/doubao-speech/manifest.json"
+    },
+    {
+      "id": "openpencil",
+      "name": "OpenPencil",
+      "author": "omni-stream-ai",
+      "version": "1.0.0",
+      "description": "Preview .op files and use design skills with the Bridge-bundled OpenPencil plugin.",
+      "tags": ["design", "openpencil"],
+      "localized": {
+        "zh": {
+          "description": "通过 Bridge 内置的 OpenPencil 插件预览 .op 设计稿并使用设计技能。"
+        }
+      },
+      "capabilities": [],
+      "contributions": {
+        "skills": ["skills/openpencil-design", "skills/design-draft"],
+        "preview_extensions": ["op"],
+        "overview": {
+          "title": "OpenPencil",
+          "order": 150,
+          "file_extensions": ["op"]
+        }
+      },
+      "manifest_path": "plugins/openpencil/manifest.json"
     }
   ]
 }

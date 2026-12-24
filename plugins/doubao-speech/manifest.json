@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "id": "doubao-speech",
+  "name": "Doubao Speech",
+  "version": "1.0.0",
+  "description": "Use one Volcengine speech API key for live recognition, short recording transcription, and reply playback. Enable the speech services you want to use in the Volcengine console.",
+  "registration_url": "https://console.volcengine.com/speech/new/setting/apikeys",
+  "capabilities": [
+    "speech.realtime_asr",
+    "speech.batch_asr",
+    "speech.tts"
+  ],
+  "transport": "metadata_only",
+  "capability_configs": {
+    "speech.realtime_asr": {
+      "transport": "metadata_only",
+      "base_url": "",
+      "model": "bigmodel",
+      "websocket_url": "wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_async",
+      "event_map": {
+        "protocol": "volcengine_sauc"
+      }
+    },
+    "speech.batch_asr": {
+      "transport": "metadata_only",
+      "base_url": "",
+      "model": "bigmodel",
+      "websocket_url": "wss://openspeech.bytedance.com/api/v3/sauc/bigmodel_nostream",
+      "event_map": {
+        "protocol": "volcengine_sauc"
+      }
+    },
+    "speech.tts": {
+      "transport": "metadata_only",
+      "base_url": "https://openspeech.bytedance.com",
+      "model": "seed-tts-2.0",
+      "path": "/api/v3/tts/unidirectional",
+      "auth_header": "X-Api-Key",
+      "request_content_type": "application/json",
+      "request_body": {
+        "req_params": {
+          "text": "${text}",
+          "speaker": "${speaker}",
+          "audio_params": {
+            "format": "mp3",
+            "sample_rate": 16000
+          }
+        }
+      },
+      "extra_headers": {
+        "X-Api-Resource-Id": "${model}",
+        "X-Api-Request-Id": "${uuid}"
+      }
+    }
+  },
+  "setting_fields": [
+    {
+      "key": "resource_id",
+      "label": "ASR resource ID",
+      "help": "Select the streaming ASR resource enabled in your console.",
+      "required": true,
+      "options": [
+        {
+          "value": "volc.seedasr.sauc.duration",
+          "label": "Streaming ASR 2.0 (duration)",
+          "localized": {
+            "zh": {
+              "label": "流式语音识别 2.0（小时版）"
+            }
+          }
+        },
+        {
+          "value": "volc.seedasr.sauc.concurrent",
+          "label": "Streaming ASR 2.0 (concurrency)",
+          "localized": {
+            "zh": {
+              "label": "流式语音识别 2.0（并发版）"
+            }
+          }
+        },
+        {
+          "value": "volc.bigasr.sauc.duration",
+          "label": "Streaming ASR 1.0 (duration)",
+          "localized": {
+            "zh": {
+              "label": "流式语音识别 1.0（小时版）"
+            }
+          }
+        },
+        {
+          "value": "volc.bigasr.sauc.concurrent",
+          "label": "Streaming ASR 1.0 (concurrency)",
+          "localized": {
+            "zh": {
+              "label": "流式语音识别 1.0（并发版）"
+            }
+          }
+        }
+      ],
+      "capabilities": [
+        "speech.realtime_asr",
+        "speech.batch_asr"
+      ],
+      "localized": {
+        "zh": {
+          "label": "识别资源 ID",
+          "help": "选择在火山引擎控制台开通的流式语音识别资源。"
+        }
+      }
+    },
+    {
+      "key": "tts_model",
+      "label": "TTS model",
+      "required": true,
+      "options": [
+        {
+          "value": "seed-tts-2.0",
+          "label": "Doubao TTS 2.0",
+          "localized": {
+            "zh": {
+              "label": "豆包语音合成 2.0"
+            }
+          }
+        },
+        {
+          "value": "seed-icl-2.0",
+          "label": "Doubao Voice Clone 2.0",
+          "localized": {
+            "zh": {
+              "label": "豆包声音复刻 2.0"
+            }
+          }
+        }
+      ],
+      "capabilities": [
+        "speech.tts"
+      ],
+      "localized": {
+        "zh": {
+          "label": "播报模型"
+        }
+      }
+    },
+    {
+      "key": "voice",
+      "label": "Speaker",
+      "help": "Use a voice ID for the selected model. For Doubao TTS 2.0, try Vivi 2.0. For Voice Clone 2.0, use your cloned voice ID.",
+      "help_url": "https://docs.volcengine.com/docs/doubao-voice/tone-list-3?lang=zh",
+      "help_link_label": "Browse supported voices",
+      "placeholder": "zh_female_vv_uranus_bigtts",
+      "required": true,
+      "capabilities": [
+        "speech.tts"
+      ],
+      "localized": {
+        "zh": {
+          "label": "音色 ID",
+          "help": "填写所选模型支持的音色 ID。语音合成 2.0 可用 Vivi 2.0，声音复刻 2.0 请填写自己的复刻音色 ID。",
+          "help_link_label": "查看官方音色列表"
+        }
+      }
+    }
+  ],
+  "base_url": "",
+  "api_key_label": "Volcengine API Key",
+  "localized": {
+    "zh": {
+      "name": "豆包语音",
+      "description": "用同一个火山引擎 API Key 配置实时识别、短录音转写和回复播报。请先在火山引擎控制台开通所需服务。",
+      "api_key_label": "火山引擎 API Key"
+    }
+  }
+}
