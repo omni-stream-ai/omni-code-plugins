@@ -18,13 +18,18 @@ For Agent runtimes — official and community integrations, including Codex, Cla
 
 | Plugin | Capabilities | Description |
 |--------|-------------|-------------|
-| Doubao Batch ASR | `speech.batch_asr` | Volcengine video caption / batch speech recognition |
-| Doubao TTS | `speech.tts` | Volcengine streaming text-to-speech synthesis |
-| Doubao Realtime ASR | `speech.realtime_asr` | Volcengine real-time streaming speech recognition |
 | Codex | `agent_runtime` | OpenAI Codex through the Omni Code Adapter Contract |
 | Claude Code | `agent_runtime` | Anthropic Claude Code through the Omni Code Adapter Contract |
 | OpenCode | `agent_runtime` | OpenCode through the Omni Code Adapter Contract |
 | ACP | `agent_runtime` | Connect ACP-compatible agents through the native ACP client |
+
+These entries require Bridge 0.8.0-beta.4 or newer with the Agent runtime plugin
+API. Codex, Claude Code, and OpenCode use the adapter executables bundled with
+compatible Bridge releases. The ACP entry uses a compatible CLI configured on
+the Bridge host.
+
+For Volcengine speech, use **Doubao Speech** in client builds that include it.
+It combines live recognition, short recording transcription, and reply playback.
 
 ## Repository Structure
 
